@@ -1,12 +1,14 @@
 const dayjs = require('dayjs');
 const { Op, fn, col, literal } = require('sequelize');
-const { LateEntry, Employee, sequelize } = require('../models');
+const { LateEntry, Employee } = require('../models');
 
-// GET /api/analytics/leaderboard?range=month
-// Returns top late employees + top contributors (₹)
+// GET /api/analytics/leaderboard?year=2025&month=5
+// Defaults to current month. Returns top late employees + top contributors (₹)
 exports.leaderboard = async (req, res) => {
-  const start = dayjs().startOf('month').toDate();
-  const end   = dayjs().endOf('month').toDate();
+  const year  = parseInt(req.query.year  || dayjs().year());
+  const month = parseInt(req.query.month || (dayjs().month() + 1));
+  const start = dayjs(`${year}-${String(month).padStart(2,'0')}-01`).startOf('month').toDate();
+  const end   = dayjs(`${year}-${String(month).padStart(2,'0')}-01`).endOf('month').toDate();
 
   const rows = await LateEntry.findAll({
     where: { date: { [Op.between]: [start, end] } },
@@ -23,12 +25,14 @@ exports.leaderboard = async (req, res) => {
   res.json(rows);
 };
 
-// GET /api/analytics/monthly  -> last 6 months totals
-exports.monthly = async (req, res) => {
-  const start = dayjs().subtract(5, 'month').startOf('month').toDate();
+// GET /api/analytics/yearly?year=2025  -> monthly totals for that year
+exports.yearly = async (req, res) => {
+  const year  = parseInt(req.query.year || dayjs().year());
+  const start = dayjs(`${year}-01-01`).startOf('year').toDate();
+  const end   = dayjs(`${year}-12-31`).endOf('year').toDate();
 
   const rows = await LateEntry.findAll({
-    where: { date: { [Op.gte]: start } },
+    where: { date: { [Op.between]: [start, end] } },
     attributes: [
       [fn('to_char', col('date'), 'YYYY-MM'), 'month'],
       [fn('SUM', col('amount')), 'total'],
@@ -38,13 +42,16 @@ exports.monthly = async (req, res) => {
     order: [[literal(`to_char("date", 'YYYY-MM')`), 'ASC']],
   });
 
-  res.json(rows);
+  res.json({ year, rows });
 };
 
-// GET /api/analytics/punctual  -> employees with ZERO late entries this month
+// GET /api/analytics/punctual?year=2025&month=5
+// Returns employees with ZERO late entries in that month
 exports.mostPunctual = async (req, res) => {
-  const start = dayjs().startOf('month').toDate();
-  const end   = dayjs().endOf('month').toDate();
+  const year  = parseInt(req.query.year  || dayjs().year());
+  const month = parseInt(req.query.month || (dayjs().month() + 1));
+  const start = dayjs(`${year}-${String(month).padStart(2,'0')}-01`).startOf('month').toDate();
+  const end   = dayjs(`${year}-${String(month).padStart(2,'0')}-01`).endOf('month').toDate();
 
   const lateIds = (await LateEntry.findAll({
     where: { date: { [Op.between]: [start, end] } },

@@ -5,7 +5,7 @@ const ctrl = require('../controllers/analyticsController');
 
 router.use(auth);
 router.get('/leaderboard', ctrl.leaderboard);
-router.get('/monthly',     ctrl.monthly);
+router.get('/yearly',      ctrl.yearly);
 router.get('/punctual',    ctrl.mostPunctual);
 
 module.exports = router;

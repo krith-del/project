@@ -18,8 +18,11 @@ app.use('/api/settings',  require('./routes/settings'));
 app.use('/api/settlements', require('./routes/settlementRoutes'));
 app.use('/api/analytics', require('./routes/analyticsRoutes'));
 app.get('/', (_,res) => res.send('Snack Fund API running'));
-
 const PORT = process.env.PORT || 5000;
-sequelize.sync({ alter: true }).then(() => {
+sequelize.authenticate().then(() => {
+  console.log('Database connected');
   app.listen(PORT, () => console.log(`API on http://localhost:${PORT}`));
+}).catch(err => {
+  console.error('Database connection failed:', err);
+  process.exit(1);
 });

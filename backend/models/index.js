@@ -4,6 +4,7 @@ const Employee = require('./Employee');
 const LateEntry = require('./LateEntry');
 const Setting = require('./Setting');
 const WeeklySettlement = require('./WeeklySettlement');
+const SettingLog = require('./SettingLog');
 Employee.hasMany(LateEntry, { onDelete: 'CASCADE' });
 LateEntry.belongsTo(Employee);
-module.exports = { sequelize, Admin, Employee, LateEntry, Setting, WeeklySettlement };
+module.exports = { sequelize, Admin, Employee, LateEntry, Setting, WeeklySettlement,SettingLog };

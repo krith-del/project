@@ -2,16 +2,16 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { Admin } = require('../models');
 
-exports.signup = async (req, res) => {
+/*exports.signup = async (req, res) => {
   const { email, password, name } = req.body;
   if (!email || !password) return res.status(400).json({ error: 'Email & password required' });
   const exists = await Admin.findOne({ where: { email } });
   if (exists) return res.status(400).json({ error: 'Email already registered' });
   const hash = await bcrypt.hash(password, 10);
   const admin = await Admin.create({ email, password: hash, name });
-  const token = jwt.sign({ id: admin.id, email }, process.env.JWT_SECRET, { expiresIn: '7d' });
+  const token = jwt.sign({ id: admin.id, email }, process.env.JWT_SECRET    , { expiresIn: '7d' });
   res.json({ token, admin: { id: admin.id, email, name } });
-};
+};*/
 
 exports.login = async (req, res) => {
   const { email, password } = req.body;
