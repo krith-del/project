@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Snack Fund
 
 Late-fine tracking and snack fund management system.
@@ -43,3 +44,4 @@ App runs at http://localhost:5173
 
 ### 8. First use
 Go to http://localhost:5173 — login with the existing admin credentials from the data.
+=======
