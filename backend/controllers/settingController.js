@@ -7,6 +7,7 @@ exports.get = async (_req, res) => {
 
 exports.update = async (req, res) => {
   const { amount } = req.body;
+
   const old = await Setting.findOne({ where: { key: 'late_amount' } });
   const oldValue = old ? old.value : null;
 
@@ -16,7 +17,6 @@ exports.update = async (req, res) => {
   s.value = String(amount);
   await s.save();
 
-  // Write log entry
   await SettingLog.create({
     key:       'late_amount',
     oldValue:  oldValue,
@@ -28,6 +28,9 @@ exports.update = async (req, res) => {
 };
 
 exports.logs = async (_req, res) => {
-  const logs = await SettingLog.findAll({ order: [['createdAt', 'DESC']], limit: 100 });
+  const logs = await SettingLog.findAll({
+    order: [['createdAt', 'DESC']],
+    limit: 100,
+  });
   res.json(logs);
 };

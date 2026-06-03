@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict gmZXy9ifK69Heyk3CewrdU7VYqq5hpvuLgKp6CbPtZwzAuK8DhL7hNbMHIic6jl
+\restrict eYrMkXiLJI45O4fsboKQGMrdo6pQQsN9ve33rhrkh2l0HrSZfRFk0jC9ZUang1s
 
 -- Dumped from database version 18.3
 -- Dumped by pg_dump version 18.3
@@ -30,13 +30,13 @@ INSERT INTO public."Admins" VALUES (1, 'admin@test.com', '$2b$10$F0BQIQgp//PZFWr
 -- Data for Name: Employees; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-INSERT INTO public."Employees" VALUES (7, 'Anurag Kumar', '1', 'Software', true, '2026-05-28 16:07:05.314+05:30', '2026-05-28 16:07:05.314+05:30');
-INSERT INTO public."Employees" VALUES (8, 'Chandru V', '2', 'Software', true, '2026-05-28 16:07:23.093+05:30', '2026-05-28 16:07:23.093+05:30');
-INSERT INTO public."Employees" VALUES (9, 'Kavinraj Selvan', '3', 'Software', true, '2026-05-28 16:08:07.552+05:30', '2026-05-28 16:08:07.552+05:30');
-INSERT INTO public."Employees" VALUES (10, 'Mithra C', '4', 'Software', true, '2026-05-28 16:08:24.108+05:30', '2026-05-28 16:08:24.108+05:30');
-INSERT INTO public."Employees" VALUES (11, 'Rishvanth Raj', '5', 'Software', true, '2026-05-28 16:08:51.813+05:30', '2026-05-28 16:08:51.813+05:30');
-INSERT INTO public."Employees" VALUES (12, 'Prajwal', '6', 'Software', true, '2026-05-28 16:09:22.547+05:30', '2026-05-28 16:09:22.547+05:30');
-INSERT INTO public."Employees" VALUES (14, 'Krithikha N', '7', 'Software', true, '2026-05-29 14:42:11.495+05:30', '2026-05-29 14:42:11.495+05:30');
+INSERT INTO public."Employees" VALUES (7, 'Anurag Kumar', '1', 'Software', true, '2026-05-28 16:07:05.314+05:30', '2026-05-28 16:07:05.314+05:30', NULL);
+INSERT INTO public."Employees" VALUES (9, 'Kavinraj Selvan', '3', 'Software', true, '2026-05-28 16:08:07.552+05:30', '2026-05-28 16:08:07.552+05:30', NULL);
+INSERT INTO public."Employees" VALUES (11, 'Rishvanth Raj', '5', 'Software', true, '2026-05-28 16:08:51.813+05:30', '2026-05-28 16:08:51.813+05:30', NULL);
+INSERT INTO public."Employees" VALUES (12, 'Prajwal', '6', 'Software', true, '2026-05-28 16:09:22.547+05:30', '2026-05-28 16:09:22.547+05:30', NULL);
+INSERT INTO public."Employees" VALUES (14, 'Krithikha N', '7', 'Software', true, '2026-05-29 14:42:11.495+05:30', '2026-06-03 11:14:16.392+05:30', 'krithikha2005@gmail.com');
+INSERT INTO public."Employees" VALUES (8, 'Chandru V', '2', 'Software', true, '2026-05-28 16:07:23.093+05:30', '2026-06-03 15:26:37.972+05:30', '');
+INSERT INTO public."Employees" VALUES (10, 'Mithra C', '4', 'Software', true, '2026-05-28 16:08:24.108+05:30', '2026-06-03 15:26:50.264+05:30', '');
 
 
 --
@@ -51,6 +51,7 @@ INSERT INTO public."Employees" VALUES (14, 'Krithikha N', '7', 'Software', true,
 
 INSERT INTO public."LateEntries" VALUES (21, '2026-05-28', 50, '2026-05-28 18:21:46.017+05:30', '2026-05-28 18:21:46.017+05:30', 11);
 INSERT INTO public."LateEntries" VALUES (23, '2026-05-28', 50, '2026-05-29 14:41:22.461+05:30', '2026-05-29 14:41:22.461+05:30', 8);
+INSERT INTO public."LateEntries" VALUES (45, '2026-06-03', 50, '2026-06-03 11:14:24.66+05:30', '2026-06-03 11:14:24.66+05:30', 11);
 
 
 --
@@ -117,7 +118,7 @@ SELECT pg_catalog.setval('public."InventoryEntries_id_seq"', 1, false);
 -- Name: LateEntries_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public."LateEntries_id_seq"', 44, true);
+SELECT pg_catalog.setval('public."LateEntries_id_seq"', 46, true);
 
 
 --
@@ -152,5 +153,5 @@ SELECT pg_catalog.setval('public."WeeklySettlements_id_seq"', 7, true);
 -- PostgreSQL database dump complete
 --
 
-\unrestrict gmZXy9ifK69Heyk3CewrdU7VYqq5hpvuLgKp6CbPtZwzAuK8DhL7hNbMHIic6jl
+\unrestrict eYrMkXiLJI45O4fsboKQGMrdo6pQQsN9ve33rhrkh2l0HrSZfRFk0jC9ZUang1s
 
